@@ -1,0 +1,772 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9E8B880F-76FA-42D9-8663-3F900F9E250A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>KoNEHS</RootNamespace>
+    <AssemblyName>KoNEHS</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>false</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>게시\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>img/icon/icon%40128x128.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="C1.C1Zip.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.C1Zip.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=944ae1ea0e47ca04, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Command.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=e808566f358766d8, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.C1Command.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Input.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=7e7ff60f0c214f9a, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.C1Input.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1InputPanel.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.C1InputPanel.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Themes.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=594a0605db190bb9, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.C1Themes.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.C1Themes.Extended.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.C1Themes.Extended.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="C1.Win.Ribbon.4.5.2, Version=4.5.20202.450, Culture=neutral, PublicKeyToken=79882d576c6336da, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\C1.Win.Ribbon.4.5.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Charts.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.Core.21.2.15\lib\net452\DevExpress.Charts.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.CodeParser.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.CodeParser.21.2.15\lib\net452\DevExpress.CodeParser.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Data.Desktop.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Data.21.2.15\lib\net452\DevExpress.Data.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.DataAccess.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataAccess.21.2.15\lib\net452\DevExpress.DataAccess.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.DataVisualization.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.DataVisualization.Core.21.2.15\lib\net452\DevExpress.DataVisualization.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Docs.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Document.Processor.21.2.15\lib\net452\DevExpress.Docs.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Office.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Office.Core.21.2.15\lib\net452\DevExpress.Office.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\DevExpress.Pdf.Core.21.2.15\lib\net452\DevExpress.Pdf.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Pdf.v21.2.Drawing, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Pdf.Drawing.21.2.15\lib\net452\DevExpress.Pdf.v21.2.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.PivotGrid.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Printing.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Printing.Core.21.2.15\lib\net452\DevExpress.Printing.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.RichEdit.Core.21.2.15\lib\net452\DevExpress.RichEdit.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.RichEdit.v21.2.Export, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Snap.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Snap.Core.21.2.15\lib\net452\DevExpress.Snap.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Sparkline.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Sparkline.Core.21.2.15\lib\net452\DevExpress.Sparkline.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Spreadsheet.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Spreadsheet.Core.21.2.15\lib\net452\DevExpress.Spreadsheet.v21.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\DevExpress.Utils.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Utils.v21.2.UI, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Xpo.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Xpo.21.2.15\lib\net452\DevExpress.Xpo.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <HintPath>..\packages\DevExpress.Charts.21.2.15\lib\net452\DevExpress.XtraCharts.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraEditors.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\DevExpress.XtraEditors.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGauges.v21.2.Core, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraPrinting.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\DevExpress.XtraPrinting.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v21.2, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>dll\DevExpress.XtraReports.v21.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraReports.v21.2.Extensions, Version=21.2.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpressHelper">
+      <HintPath>helper\DevExpressHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.3.3.0\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.Framework.3.3.0\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelHelper">
+      <HintPath>helper\ExcelHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.CalcEngine, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.CalcEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Excel, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Localization, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.PDF, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.PDF.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.PluginCalendar.WinForms, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.PluginCalendar.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Chart, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Chart.Design, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Chart.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Design, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Ink, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Ink.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Spread, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Spread.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Spread.Design, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Spread.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.Spread.Html, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.Spread.Html.dll</HintPath>
+    </Reference>
+    <Reference Include="FarPoint.Win.TextRenderer, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\FarPoint.Win.TextRenderer.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.CalcEngine, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\GrapeCity.CalcEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Spreadsheet, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\GrapeCity.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Spreadsheet.Win, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\GrapeCity.Spreadsheet.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Win.PluginInputMan, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\GrapeCity.Win.PluginInputMan.dll</HintPath>
+    </Reference>
+    <Reference Include="GrapeCity.Win.PluginInputMan.Design, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\GrapeCity.Win.PluginInputMan.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="policy.14.0.FarPoint.Win, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\policy.14.0.FarPoint.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="policy.14.0.FarPoint.Win.Chart, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\policy.14.0.FarPoint.Win.Chart.dll</HintPath>
+    </Reference>
+    <Reference Include="policy.14.0.FarPoint.Win.Spread, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\policy.14.0.FarPoint.Win.Spread.dll</HintPath>
+    </Reference>
+    <Reference Include="policy.14.0.GrapeCity.Spreadsheet, Version=14.45.20201.0, Culture=neutral, PublicKeyToken=327c3516b1b18457, processorArchitecture=MSIL">
+      <HintPath>..\packages\GrapeCity.Spread.WinForms.14.0.0\lib\net452\policy.14.0.GrapeCity.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="SpreadHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>helper\SpreadHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="SQLiteHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>helper\SQLiteHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.OleDb, Version=4.0.1.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.OleDb.4.7.1\lib\net461\System.Data.OleDb.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite">
+      <HintPath>dll\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.EF6">
+      <HintPath>dll\System.Data.SQLite.EF6.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.Linq">
+      <HintPath>dll\System.Data.SQLite.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.Runtime.Serialization.Formatters.Soap" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WinFormHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>helper\WinFormHelper.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="0_MainForm\FM_Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_MainForm\FM_Main.Designer.cs">
+      <DependentUpon>FM_Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_ButtonArea.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_ButtonArea.Designer.cs">
+      <DependentUpon>FS_ButtonArea.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_LoginForm.Designer.cs">
+      <DependentUpon>FS_LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="1_AddSource\P1_SourceEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="1_AddSource\P1_SourceEditor.Designer.cs">
+      <DependentUpon>P1_SourceEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="1_AddSource\P1_SourceUpload.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="1_AddSource\P1_SourceUpload.Designer.cs">
+      <DependentUpon>P1_SourceUpload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetCode.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetCode.Designer.cs">
+      <DependentUpon>P1_SetCode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetOpinion.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetOpinion.Designer.cs">
+      <DependentUpon>P1_SetOpinion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P1_ResultList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="3_OutReport\P1_ResultList.Designer.cs">
+      <DependentUpon>P1_ResultList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyUser.Designer.cs">
+      <DependentUpon>FS_EditSurveyUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditCode.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditCode.Designer.cs">
+      <DependentUpon>FS_EditCode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P2_SetOpinion.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P2_SetOpinion.Designer.cs">
+      <DependentUpon>P2_SetOpinion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetMaterial.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetMaterial.Designer.cs">
+      <DependentUpon>P1_SetMaterial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_FileUploadSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_FileUploadSetting.Designer.cs">
+      <DependentUpon>FS_FileUploadSetting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_ReportRequiredInfoWarning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyFile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyFile.Designer.cs">
+      <DependentUpon>FS_EditSurveyFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P2_ResultDetailFactory\IResultDetailState.cs" />
+    <Compile Include="3_OutReport\P2_ResultDetailFactory\LabelResultDetail.cs" />
+    <Compile Include="3_OutReport\P2_ResultDetailFactory\ResultDetailFactory.cs" />
+    <Compile Include="3_OutReport\P2_ResultDetailFactory\TextBoxResultDetail.cs" />
+    <Compile Include="9_Function\Fn_CodeManager.cs" />
+    <Compile Include="0_SubForm\FS_EditSurveySample.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveySample.Designer.cs">
+      <DependentUpon>FS_EditSurveySample.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P1_Preview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="3_OutReport\P1_Preview.Designer.cs">
+      <DependentUpon>P1_Preview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditMaterial.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditMaterial.Designer.cs">
+      <DependentUpon>FS_EditMaterial.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetReport.Designer.cs">
+      <DependentUpon>P1_SetReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_SetMeasure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_SetMeasure.Designer.cs">
+      <DependentUpon>FS_SetMeasure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetMeasureList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P1_SetMeasureList.Designer.cs">
+      <DependentUpon>P1_SetMeasureList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FontManager.cs" />
+    <Compile Include="Helpers\DevExpressHelper\ReportManager.cs" />
+    <Compile Include="Helpers\DevExpressHelper\xrPictureBox.cs" />
+    <Compile Include="Helpers\DevExpressHelper\XRTableCellSpan.cs" />
+    <Compile Include="Helpers\DevExpressHelper\xtraReport.cs" />
+    <Compile Include="Helpers\ExcelHelper\LoadExcel.cs" />
+    <Compile Include="Helpers\ExcelHelper\SaveExcel.cs" />
+    <Compile Include="Helpers\SpreadHelper\ExportHelper.cs" />
+    <Compile Include="Helpers\SpreadHelper\SpreadDesign.cs" />
+    <Compile Include="Helpers\SpreadHelper\SpreadEvent.cs" />
+    <Compile Include="Helpers\SpreadHelper\SpreadFunc.cs" />
+    <Compile Include="Helpers\SpreadHelper\SpreadInfo.cs" />
+    <Compile Include="Helpers\SpreadHelper\Variable.cs" />
+    <Compile Include="Helpers\SQLiteHelper\LoadingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Helpers\SQLiteHelper\LoadingForm.designer.cs">
+      <DependentUpon>LoadingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\SQLiteHelper\QueryManager\Search.cs" />
+    <Compile Include="Helpers\SQLiteHelper\QueryManager\Validation.cs" />
+    <Compile Include="Helpers\SQLiteHelper\SQLiteCopyDB.cs" />
+    <Compile Include="Helpers\SQLiteHelper\SQLiteSingleton.cs" />
+    <Compile Include="Helpers\SQLiteHelper\SQLQueryExecute.cs" />
+    <Compile Include="Helpers\SQLiteHelper\Variable.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R3_OpinReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R3_OpinReport.Designer.cs">
+      <DependentUpon>R3_OpinReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R1_ReportChart.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R1_ReportChart.designer.cs">
+      <DependentUpon>R1_ReportChart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R1_ReportNone.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R1_ReportNone.Designer.cs">
+      <DependentUpon>R1_ReportNone.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P2_ResultDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="3_OutReport\P2_ResultDetail.Designer.cs">
+      <DependentUpon>P2_ResultDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="9_Function\Fn_ReportColor.cs" />
+    <Compile Include="0_SubForm\FS_LoginAccount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_LoginAccount.Designer.cs">
+      <DependentUpon>FS_LoginAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_MatchMaterialName.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_MatchMaterialName.Designer.cs">
+      <DependentUpon>FS_MatchMaterialName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_SearchStage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_SearchStage.Designer.cs">
+      <DependentUpon>FS_SearchStage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyStage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_EditSurveyStage.Designer.cs">
+      <DependentUpon>FS_EditSurveyStage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubForm\FS_DownloadForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="0_SubForm\FS_DownloadForm.Designer.cs">
+      <DependentUpon>FS_DownloadForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="1_AddSource\P_AddSource.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="1_AddSource\P_AddSource.Designer.cs">
+      <DependentUpon>P_AddSource.cs</DependentUpon>
+    </Compile>
+    <Compile Include="0_SubPanel\P_StartImage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="0_SubPanel\P_StartImage.Designer.cs">
+      <DependentUpon>P_StartImage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="2_SetReport\P_SetReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="2_SetReport\P_SetReport.Designer.cs">
+      <DependentUpon>P_SetReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P_OutReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="3_OutReport\P_OutReport.Designer.cs">
+      <DependentUpon>P_OutReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R1_Report.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R1_Report.Designer.cs">
+      <DependentUpon>R1_Report.cs</DependentUpon>
+    </Compile>
+    <Compile Include="3_OutReport\P2_ReportPreview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="3_OutReport\P2_ReportPreview.Designer.cs">
+      <DependentUpon>P2_ReportPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R1_ReportChartHeader.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R1_ReportChartHeader.Designer.cs">
+      <DependentUpon>R1_ReportChartHeader.cs</DependentUpon>
+    </Compile>
+    <Compile Include="4_StatsAnalysis\P_StatsResult.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="4_StatsAnalysis\P_StatsResult.Designer.cs">
+      <DependentUpon>P_StatsResult.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SQL.cs" />
+    <Compile Include="Models\ReportRequiredInfoChecker.cs" />
+    <Compile Include="Report\R3_ResultOpinStr.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R3_ResultOpinStr.Designer.cs">
+      <DependentUpon>R3_ResultOpinStr.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R4_ResultTable.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R4_ResultTable.Designer.cs">
+      <DependentUpon>R4_ResultTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Report\R4_ResultReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\R4_ResultReport.Designer.cs">
+      <DependentUpon>R4_ResultReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Variable.cs" />
+    <EmbeddedResource Include="0_MainForm\FM_Main.resx">
+      <DependentUpon>FM_Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_ButtonArea.resx">
+      <DependentUpon>FS_ButtonArea.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditSurveyStage.resx">
+      <DependentUpon>FS_EditSurveyStage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_LoginForm.resx">
+      <DependentUpon>FS_LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_ReportRequiredInfoWarning.resx">
+      <DependentUpon>FS_ReportRequiredInfoWarning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1_AddSource\P1_SourceEditor.resx">
+      <DependentUpon>P1_SourceEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1_AddSource\P1_SourceUpload.resx">
+      <DependentUpon>P1_SourceUpload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P1_SetMeasureList.resx">
+      <DependentUpon>P1_SetMeasureList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P2_SetOpinion.resx">
+      <DependentUpon>P2_SetOpinion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P_SetReport.resx">
+      <DependentUpon>P_SetReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P1_SetCode.resx">
+      <DependentUpon>P1_SetCode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P1_SetOpinion.resx">
+      <DependentUpon>P1_SetOpinion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3_OutReport\P1_ResultList.resx">
+      <DependentUpon>P1_ResultList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditSurveyUser.resx">
+      <DependentUpon>FS_EditSurveyUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditCode.resx">
+      <DependentUpon>FS_EditCode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P1_SetMaterial.resx">
+      <DependentUpon>P1_SetMaterial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_FileUploadSetting.resx">
+      <DependentUpon>FS_FileUploadSetting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditSurveyFile.resx">
+      <DependentUpon>FS_EditSurveyFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditSurveySample.resx">
+      <DependentUpon>FS_EditSurveySample.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3_OutReport\P1_Preview.resx">
+      <DependentUpon>P1_Preview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_EditMaterial.resx">
+      <DependentUpon>FS_EditMaterial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="2_SetReport\P1_SetReport.resx">
+      <DependentUpon>P1_SetReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_SetMeasure.resx">
+      <DependentUpon>FS_SetMeasure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3_OutReport\P2_ResultDetail.resx">
+      <DependentUpon>P2_ResultDetail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="4_StatsAnalysis\P_StatsResult.resx">
+      <DependentUpon>P_StatsResult.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Helpers\SQLiteHelper\LoadingForm.resx">
+      <DependentUpon>LoadingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R3_OpinReport.resx">
+      <DependentUpon>R3_OpinReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R1_ReportChart.resx">
+      <DependentUpon>R1_ReportChart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R1_ReportNone.resx">
+      <DependentUpon>R1_ReportNone.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_LoginAccount.resx">
+      <DependentUpon>FS_LoginAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_MatchMaterialName.resx">
+      <DependentUpon>FS_MatchMaterialName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_SearchStage.resx">
+      <DependentUpon>FS_SearchStage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubForm\FS_DownloadForm.resx">
+      <DependentUpon>FS_DownloadForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\licenses.licx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="1_AddSource\P_AddSource.resx">
+      <DependentUpon>P_AddSource.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="0_SubPanel\P_StartImage.resx">
+      <DependentUpon>P_StartImage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3_OutReport\P_OutReport.resx">
+      <DependentUpon>P_OutReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R1_Report.resx">
+      <DependentUpon>R1_Report.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="3_OutReport\P2_ReportPreview.resx">
+      <DependentUpon>P2_ReportPreview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R1_ReportChartHeader.resx">
+      <DependentUpon>R1_ReportChartHeader.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R3_ResultOpinStr.resx">
+      <DependentUpon>R3_ResultOpinStr.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R4_ResultTable.resx">
+      <DependentUpon>R4_ResultTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Report\R4_ResultReport.resx">
+      <DependentUpon>R4_ResultReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="font\PretendardVariable.ttf" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2%28x86 및 x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\cover_userinfo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\cover_bg.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\cover_main.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\top_table.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\top_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\bottom_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\3p_info.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\3p_content1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\3p_content2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\3p_dot.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Layout\DevExpress\ChangeLabel_16x16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Layout\DevExpress\ChangeLabel_32x32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\2p_main.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\cleanbackbox.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="img\Report\3p_content3.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\GrapeCity.Spread.WinForms.14.0.0\build\net452\GrapeCity.Spread.WinForms.targets" Condition="Exists('..\packages\GrapeCity.Spread.WinForms.14.0.0\build\net452\GrapeCity.Spread.WinForms.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>이 프로젝트는 이 컴퓨터에 없는 NuGet 패키지를 참조합니다. 해당 패키지를 다운로드하려면 NuGet 패키지 복원을 사용하십시오. 자세한 내용은 http://go.microsoft.com/fwlink/?LinkID=322105를 참조하십시오. 누락된 파일은 {0}입니다.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\GrapeCity.Spread.WinForms.14.0.0\build\net452\GrapeCity.Spread.WinForms.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\GrapeCity.Spread.WinForms.14.0.0\build\net452\GrapeCity.Spread.WinForms.targets'))" />
+  </Target>
+</Project>

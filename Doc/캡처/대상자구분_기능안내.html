@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대상자 구분 기능 추가 안내 — KoNEHS</title>
+<style>
+  :root{
+    --accent:#5B63B7;
+    --accent-soft:#EEF0FB;
+    --accent-line:#D7DBF3;
+    --ink:#2B2F3A;
+    --muted:#6B7180;
+    --line:#E6E8EF;
+    --s06:#E67E22; --s03:#2E86DE; --s04:#27AE60; --s05:#8E44AD;
+    --bg:#F6F7FB;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"맑은 고딕","Malgun Gothic","Segoe UI",sans-serif;
+    line-height:1.7; font-size:15px;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:0 24px 80px;}
+  header.hero{
+    background:linear-gradient(135deg,#5B63B7,#7E86D6);
+    color:#fff; padding:48px 40px; border-radius:0 0 22px 22px;
+    box-shadow:0 8px 26px rgba(91,99,183,.25);
+  }
+  .hero .kicker{font-size:13px; letter-spacing:2px; opacity:.85; text-transform:uppercase;}
+  .hero h1{margin:8px 0 6px; font-size:30px; font-weight:800; letter-spacing:-.5px;}
+  .hero p{margin:0; opacity:.92; font-size:16px;}
+  .hero .meta{margin-top:20px; font-size:13px; opacity:.85;}
+
+  section{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:30px 34px; margin-top:26px; box-shadow:0 2px 10px rgba(40,45,70,.04);
+  }
+  .secnum{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:9px; background:var(--accent);
+    color:#fff; font-weight:700; font-size:15px; margin-right:10px;
+  }
+  h2{font-size:21px; margin:0 0 4px; display:flex; align-items:center; letter-spacing:-.3px;}
+  h2 .sub{font-size:13px; color:var(--muted); font-weight:500; margin-left:auto;}
+  .lead{color:var(--muted); margin:6px 0 18px; padding-left:40px;}
+
+  figure{margin:18px 0 6px; text-align:center;}
+  figure img{
+    max-width:100%; border:1px solid var(--accent-line); border-radius:12px;
+    box-shadow:0 6px 22px rgba(40,45,70,.10);
+  }
+  figcaption{font-size:13px; color:var(--muted); margin-top:10px;}
+
+  ul.clean{margin:10px 0 0; padding-left:20px;}
+  ul.clean li{margin:7px 0;}
+  .pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:12.5px; font-weight:700; color:#fff;}
+  .b06{background:var(--s06);} .b03{background:var(--s03);} .b04{background:var(--s04);} .b05{background:var(--s05);}
+
+  table{width:100%; border-collapse:collapse; margin-top:14px; font-size:14px;}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left;}
+  th{background:var(--accent-soft); color:#3a3f63; font-weight:700;}
+  tr:nth-child(even) td{background:#FAFBFE;}
+  .center{text-align:center;}
+
+  .callout{
+    border-left:4px solid var(--accent); background:var(--accent-soft);
+    padding:14px 18px; border-radius:0 10px 10px 0; margin-top:16px; font-size:14px;
+  }
+  .callout b{color:var(--accent);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+  .steptag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    padding:2px 10px;border-radius:999px;}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; margin-top:34px;}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap" style="padding:0;">
+    <div class="kicker">KoNEHS · 국민환경보건 기초조사 시스템</div>
+    <h1>‘대상자 구분’ 기능 추가 안내</h1>
+    <p>조사 대상자를 연령대 그룹으로 명확히 구분하여, 그룹별 기준을 정확하게 적용합니다.</p>
+    <div class="meta">작성일 2026-06-15 · 기능 항목: 대상자 구분 · 보고용 문서</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. 개요 -->
+  <section>
+    <h2><span class="secnum">1</span>한눈에 보기 <span class="sub">무엇이 추가되었나요?</span></h2>
+    <p class="lead">
+      조사 대상자가 어떤 그룹인지 <b>‘대상자 구분’ 값으로 명시</b>하여, 그룹마다 다른 분석 기준
+      (단위·95백분위수·결과 판정)을 정확하게 적용합니다. 대상자 구분은 다음 <b>4가지</b>입니다.
+    </p>
+    <table>
+      <tr><th class="center">구분</th><th>대상</th></tr>
+      <tr><td class="center"><span class="pill b06">영유아</span></td><td>취학 전 영·유아</td></tr>
+      <tr><td class="center"><span class="pill b03">초등학생</span></td><td>초등학교 재학</td></tr>
+      <tr><td class="center"><span class="pill b04">중고등학생</span></td><td>중·고등학교 재학</td></tr>
+      <tr><td class="center"><span class="pill b05">성인</span></td><td>성인</td></tr>
+    </table>
+    <div class="callout">
+      <b>핵심 흐름</b> — 사용자는 <b>한글(영유아·초등학생·중고등학생·성인)</b>로 편하게 입력하고,
+      입력한 대상자 구분에 따라 결과 확인과 리포트에 그룹별 기준이 자동으로 적용됩니다.
+    </div>
+  </section>
+
+  <!-- 2. 양식 다운로드 -->
+  <section>
+    <h2><span class="secnum">2</span>양식 다운로드 <span class="sub">00. 양식다운로드</span></h2>
+    <p class="lead">조사 데이터 입력용 엑셀 양식을 받을 때, 항목 목록에 <b>‘대상자 구분’</b>이 <b>‘연령’ 다음</b>에 표시되며 다운로드 양식에 포함됩니다.</p>
+    <figure>
+      <img src="00. 양식다운로드.png" alt="양식 다운로드 화면 — 연령 다음에 대상자 구분 항목 추가">
+      <figcaption>양식 다운로드 화면 — ‘연령’ 다음에 <b>‘대상자 구분’</b> 항목이 추가되었습니다(노란색 표시).</figcaption>
+    </figure>
+  </section>
+
+  <!-- 3. 업로드 -->
+  <section>
+    <h2><span class="secnum">3</span>파일 업로드 <span class="sub">01. 업로드파일</span></h2>
+    <p class="lead">
+      엑셀의 <b>대상자 구분</b> 열에 <b>한글</b>로 입력한 뒤 업로드하면 그대로 인식되어 저장됩니다.
+    </p>
+    <div class="grid2">
+      <div>
+        <ul class="clean">
+          <li>입력 예: <span class="pill b06">영유아</span> <span class="pill b03">초등학생</span> <span class="pill b04">중고등학생</span> <span class="pill b05">성인</span></li>
+          <li>네 가지 구분 중 하나를 정확히 입력</li>
+          <li><b>확인 절차</b>: 값이 비어 있거나 네 가지에 해당하지 않으면 안내 메시지를 표시하고 업로드를 막습니다.</li>
+        </ul>
+        <div class="callout"><b>안내 메시지</b><br>“대상자 구분은 영유아, 초등학생, 중고등학생, 성인 중 하나로 입력해 주세요.”</div>
+      </div>
+      <figure style="margin:0;">
+        <img src="01. 업로드파일.png" alt="업로드 엑셀 — 대상자 구분 열에 한글 입력">
+        <figcaption>업로드 엑셀의 <b>대상자 구분</b> 열 — 성인·영유아·초등학생·중고등학생을 한글로 입력합니다.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. 결과 확인 -->
+  <section>
+    <h2><span class="secnum">4</span>결과 확인 <span class="sub">02. 결과확인</span></h2>
+    <p class="lead">
+      결과 확인 화면에서 <b>연령 옆에 ‘대상자 구분’</b>이 함께 표시됩니다. <b>수정</b> 시에는 콤보박스(드롭다운)로
+      손쉽게 선택하며, 선택한 그룹에 따라 <b>결과값·95백분위수·단위</b>가 해당 그룹 기준으로 적용·저장됩니다.
+    </p>
+    <div class="grid2">
+      <figure style="margin:0;">
+        <img src="02. 결과확인_1.png" alt="결과 확인 조회 — 대상자 구분 표시">
+        <figcaption><span class="steptag">조회</span> 연령(15) 옆에 <b>대상자 구분 = 중고등학생</b> 표시.</figcaption>
+      </figure>
+      <figure style="margin:0;">
+        <img src="02. 결과확인_2.png" alt="결과 확인 수정 — 대상자 구분 콤보박스">
+        <figcaption><span class="steptag">수정</span> 콤보박스로 영유아·초등학생·중고등학생·성인 선택.</figcaption>
+      </figure>
+    </div>
+    <div class="callout">
+      대상자 구분을 바꾸면 아래 결과표의 <b>95백분위수·단위·결과 판정</b>이 해당 그룹의 기준값으로 다시 적용됩니다.
+    </div>
+  </section>
+
+  <!-- 5. 리포트 -->
+  <section>
+    <h2><span class="secnum">5</span>리포트 출력 <span class="sub">03. 리포트</span></h2>
+    <p class="lead">
+      분석결과표 리포트의 머리말에 <b>“나이 NN (대상자 구분)”</b> 형식으로 함께 표시됩니다.
+    </p>
+    <figure>
+      <img src="03. 리포트.png" alt="리포트 머리말 — 나이 15 (중고등학생) 표시">
+      <figcaption>리포트 머리말 — <b>나이 15 (중고등학생)</b> 이 함께 표시됩니다.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 요약 -->
+  <section>
+    <h2><span class="secnum">✓</span>변경 요약</h2>
+    <table>
+      <tr><th>영역</th><th>변경 내용</th></tr>
+      <tr><td>양식 다운로드</td><td>‘연령’ 다음에 ‘대상자 구분’ 항목 추가</td></tr>
+      <tr><td>파일 업로드</td><td>대상자 구분을 한글로 입력, 누락·오류 시 안내 메시지</td></tr>
+      <tr><td>결과 확인</td><td>조회 시 표시 / 수정 시 콤보박스 선택, 그룹별 95백분위수·단위·결과 적용</td></tr>
+      <tr><td>리포트</td><td>‘나이 (대상자 구분)’ 함께 표시</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    KoNEHS · 국민환경보건 기초조사 시스템 — 대상자 구분 기능 추가 안내 · 2026-06-15
+  </footer>
+</div>
+</body>
+</html>

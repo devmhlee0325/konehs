@@ -1,0 +1,119 @@
+﻿<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DevExpressHelper</name>
+    </assembly>
+    <members>
+        <member name="T:DevExpressHelper.Control.TablePanelHelper">
+            <summary>
+            DevExpress TablePanel 관련 함수
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Control.TablePanelHelper.TablePanelBorder_Paint(System.Object,System.Windows.Forms.PaintEventArgs)">
+            <summary>
+            TablePanel border 그리기
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="T:DevExpressHelper.Loading">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Loading.#ctor(System.Windows.Forms.Form)">
+            <summary>
+            로딩창 선언
+            </summary>
+            <param name="main"></param>
+        </member>
+        <member name="M:DevExpressHelper.Loading.Open">
+            <summary>
+            로딩창 시작
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Loading.Close">
+            <summary>
+            로딩창 종료
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Loading.Text(System.String,System.String)">
+            <summary>
+            로딩 텍스트 수정
+            </summary>
+            <param name="str"></param>
+            <param name="desc"></param>
+        </member>
+        <member name="M:DevExpressHelper.LoadingScreen.Open">
+            <summary>
+            로딩창 시작
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.LoadingScreen.Close">
+            <summary>
+            로딩창 종료
+            </summary>
+        </member>
+        <member name="F:DevExpressHelper.ProgressForm.components">
+            <summary>
+            Required designer variable.
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.ProgressForm.Dispose(System.Boolean)">
+            <summary>
+            Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:DevExpressHelper.ProgressForm.InitializeComponent">
+            <summary>
+            Required method for Designer support - do not modify
+            the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="T:DevExpressHelper.Report.ExportHelper">
+            <summary>
+            Report Export 관련 함수
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Report.ExportHelper.ExportPDF(DevExpress.XtraReports.UI.XtraReport,System.String)">
+            <summary>
+            레포트 PDF 출력
+            </summary>
+            <param name="report">레포트</param>
+            <param name="filename">파일명</param>
+            <returns></returns>
+        </member>
+        <member name="M:DevExpressHelper.Report.ExportHelper.XRLabel_BeforePrintEvent(System.Object,System.Drawing.Printing.PrintEventArgs)">
+            <summary>
+            XRLabel을 PDF Export 시 Preview와 동일하게 출력
+            </summary>
+            <param name="sender"></param>
+            <param name="e"></param>
+        </member>
+        <member name="T:DevExpressHelper.Report.LoadImageHelper">
+            <summary>
+            Image Load 관련 함수
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.Report.LoadImageHelper.LoadPictrueBox(DevExpress.XtraReports.UI.XRPictureBox,System.String)">
+            <summary>
+            XRPictureBox에 이미지 출력
+            </summary>
+            <param name="picture">XRPictureBox</param>
+            <param name="imagePath">이미지 파일 경로(파일명 포함)</param>
+        </member>
+        <member name="T:DevExpressHelper.SkinHelper">
+            <summary>
+            DevExpress Default Skin 관련 함수
+            </summary>
+        </member>
+        <member name="M:DevExpressHelper.SkinHelper.getSkinColor(DevExpressHelper.SkinColorType)">
+            <summary>
+            
+            </summary>
+            <param name="colorName"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

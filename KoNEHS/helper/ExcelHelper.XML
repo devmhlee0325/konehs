@@ -1,0 +1,29 @@
+﻿<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ExcelHelper</name>
+    </assembly>
+    <members>
+        <member name="M:ExcelHelper.LoadExcel.OpenXmlWorkbook(System.String,System.Int32,System.Boolean)">
+            <summary>
+            DocumentFormat.OpenXml 패키지 설치 필요
+            </summary>
+            <param name="path"></param>
+            <param name="sheet_no"></param>
+            <param name="f_clean"></param>
+            <returns></returns>
+        </member>
+        <member name="T:ExcelHelper.SaveExcel">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:ExcelHelper.SaveExcel.SaveWorksheet(System.Data.DataTable,System.String)">
+            <summary>
+            DataTable을 엑셀 파일로 저장
+            </summary>
+            <param name="dt">저장할 데이터 형식: DataTable</param>
+            <param name="path">엑셀 파일 저장 경로</param>
+        </member>
+    </members>
+</doc>
